@@ -1,7 +1,7 @@
 'use client';
 
-// The Monthly / Yearly switch in the homepage "Start today" card.
-// Yearly is shown as its monthly cost ($7.42 / month) so the saving is easy to see,
+// The Monthly / 3 months switch in the homepage "Start today" card.
+// The 3-month plan is shown as its monthly cost ($23.33 / month) so the saving is easy to see,
 // and the button sends people to checkout with that plan already picked.
 
 import { useState } from 'react';
@@ -9,26 +9,26 @@ import { PRICES, type Plan } from '@/lib/plans';
 
 export default function PlanPicker() {
   const [plan, setPlan] = useState<Plan>('monthly');
-  const yearly = plan === 'yearly';
+  const quarterly = plan === 'quarterly';
 
   return (
     <>
       <div className="hm-toggle" role="group" aria-label="Billing">
-        <button type="button" aria-pressed={!yearly} onClick={() => setPlan('monthly')}>
+        <button type="button" aria-pressed={!quarterly} onClick={() => setPlan('monthly')}>
           Monthly
         </button>
-        <button type="button" aria-pressed={yearly} onClick={() => setPlan('yearly')}>
-          Yearly <span className="save">SAVE {PRICES.yearlySavePct}%</span>
+        <button type="button" aria-pressed={quarterly} onClick={() => setPlan('quarterly')}>
+          3 months <span className="save">SAVE {PRICES.quarterlySavePct}%</span>
         </button>
       </div>
       <div className="hm-price">
-        {yearly ? PRICES.yearlyPerMonth : PRICES.monthly}
+        {quarterly ? PRICES.quarterlyPerMonth : PRICES.monthly}
         <small>/ month</small>
       </div>
       <div className="hm-price-sub">
-        {yearly ? (
+        {quarterly ? (
           <>
-            Billed <b>{PRICES.yearly}</b> once a year · save {PRICES.yearlySavePct}%
+            Billed <b>{PRICES.quarterly}</b> every 3 months · save {PRICES.quarterlySavePct}%
           </>
         ) : (
           'Billed monthly · cancel anytime'

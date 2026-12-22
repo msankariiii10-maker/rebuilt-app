@@ -62,7 +62,7 @@ export default async function HomePage() {
               </a>
             </div>
             <div className="hm-price-note">
-              <b>{PRICES.monthly}</b> / month, or just <b>{PRICES.yearlyPerMonth}</b> / month billed yearly · cancel anytime
+              <b>{PRICES.monthly}</b> / month, or just <b>{PRICES.quarterlyPerMonth}</b> / month billed every 3 months · cancel anytime
             </div>
             <div className="hm-badge">
               <i />

@@ -1,48 +1,75 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import { parsePlan, type Plan } from '@/lib/plans';
+import { PLANS, parsePlan, type Plan } from '@/lib/plans';
 
 // This route mirrors Stripe's own "create-checkout-session" quickstart
-// pattern, adapted to a Next.js Route Handler. It looks up your Price by
-// its lookup_key (set when you create the Price in the Stripe Dashboard
-// or via the API), then creates a subscription Checkout Session and
-// redirects the browser straight to Stripe's hosted checkout page.
+// pattern, adapted to a Next.js Route Handler. It finds the Stripe Price for
+// the chosen plan by its lookup_key, then creates a subscription Checkout
+// Session and redirects the browser straight to Stripe's hosted checkout page.
 //
-// The frontend never talks to Stripe directly with a secret key — it just
-// POSTs a normal HTML form to this route, same as the vanilla-HTML
-// example you'd get from Stripe's own docs.
+// The form sends only "monthly" or "quarterly", never a Stripe price or lookup
+// key, so nobody can swap in some other Price.
+//
+// The Prices themselves come from lib/plans.ts. If the Stripe account (sandbox
+// or live) doesn't have a Price for a plan yet, it is created here on first use,
+// so changing a price never needs a trip to the Stripe Dashboard.
 
-// The only Prices that can be bought. The form sends "monthly" or "yearly",
-// never a Stripe lookup key, so nobody can swap in some other Price.
-const LOOKUP_KEYS: Record<Plan, string> = {
-  monthly: process.env.NEXT_PUBLIC_STRIPE_PRICE_LOOKUP_KEY ?? 'rebuilt_monthly',
-  yearly: process.env.STRIPE_YEARLY_PRICE_LOOKUP_KEY ?? 'rebuilt_yearly',
-};
+const PRODUCT_NAME = 'Rebuilt Program';
+// Lookup keys of earlier prices, used only to find the existing product.
+const OLD_LOOKUP_KEYS = ['rebuilt_monthly', 'rebuilt_yearly'];
+
+async function productId(): Promise<string> {
+  const { data: old } = await stripe.prices.list({ lookup_keys: OLD_LOOKUP_KEYS, limit: 10 });
+  const fromOld = old.find((p) => p.product)?.product;
+  if (fromOld) return typeof fromOld === 'string' ? fromOld : fromOld.id;
+
+  const { data: products } = await stripe.products.list({ active: true, limit: 100 });
+  const named = products.find((p) => p.name === PRODUCT_NAME);
+  if (named) return named.id;
+
+  const created = await stripe.products.create({ name: PRODUCT_NAME });
+  return created.id;
+}
+
+async function priceId(plan: Plan): Promise<string> {
+  const want = PLANS[plan];
+  const { data } = await stripe.prices.list({ lookup_keys: [want.lookupKey], active: true, limit: 1 });
+  const found = data[0];
+  if (
+    found &&
+    found.currency === 'usd' &&
+    found.unit_amount === want.amountCents &&
+    found.recurring?.interval === 'month' &&
+    found.recurring.interval_count === want.intervalMonths
+  ) {
+    return found.id;
+  }
+
+  const created = await stripe.prices.create({
+    product: await productId(),
+    currency: 'usd',
+    unit_amount: want.amountCents,
+    recurring: { interval: 'month', interval_count: want.intervalMonths },
+    lookup_key: want.lookupKey,
+    transfer_lookup_key: true,
+    nickname: want.nickname,
+    metadata: { rebuilt: 'plan', plan },
+  });
+  return created.id;
+}
 
 export async function POST(req: NextRequest) {
   const formData = await req.formData();
-  const lookupKey = LOOKUP_KEYS[parsePlan(formData.get('plan'))];
+  const plan = parsePlan(formData.get('plan'));
 
   const origin = req.headers.get('origin') ?? process.env.NEXT_PUBLIC_SITE_URL!;
 
   try {
-    const prices = await stripe.prices.list({
-      lookup_keys: [lookupKey],
-      expand: ['data.product'],
-    });
-
-    if (prices.data.length === 0) {
-      return NextResponse.json(
-        { error: `No active Stripe price found for lookup_key "${lookupKey}". Create it in the Stripe Dashboard first.` },
-        { status: 400 }
-      );
-    }
-
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [
         {
-          price: prices.data[0].id,
+          price: await priceId(plan),
           quantity: 1,
         },
       ],

@@ -158,8 +158,8 @@ export default async function HomePage() {
               <a href="/legal/terms">Terms</a>
               <a href="/legal/medical">Medical Disclaimer</a>
             </div>
-            <a className="mail" href="mailto:hello@rebuiltprogram.com">
-              hello@rebuiltprogram.com
+            <a className="mail" href="mailto:mskrebuilt@gmail.com">
+              mskrebuilt@gmail.com
             </a>
           </div>
           <p style={{ marginTop: 22 }}>

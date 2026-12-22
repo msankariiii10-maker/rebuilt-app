@@ -1,8 +1,8 @@
 'use client';
 
-// Homepage background: Moe's photo, faded, fixed behind the whole page
-// (see .hm-photo-bg in app/home.css). Also handles the fade-in of sections.
-// The old man/woman figures (public/home/fig-*.webp) are kept in the repo, unused.
+// Homepage: handles the fade-in of sections. The background is plain dark.
+// Unused images kept in public/home for an easy switch back: Moe's photo
+// (moe-hero*.webp) and the old man/woman figures (fig-*.webp).
 
 import { useEffect } from 'react';
 
@@ -23,5 +23,5 @@ export default function HomeScene() {
     return () => io.disconnect();
   }, []);
 
-  return <div className="hm-photo-bg" aria-hidden="true" />;
+  return null;
 }

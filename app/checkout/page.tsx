@@ -5,7 +5,7 @@ export const metadata = {
 };
 
 export default function CheckoutPage({ searchParams }: { searchParams: { plan?: string } }) {
-  // ?plan=yearly comes from the homepage switch; anything else starts on monthly
+  // ?plan=quarterly comes from the homepage switch; anything else starts on monthly
   const plan = parsePlan(searchParams.plan);
 
   return (
@@ -100,15 +100,15 @@ export default function CheckoutPage({ searchParams }: { searchParams: { plan?: 
               </span>
             </label>
             <label className="co-plan">
-              <input type="radio" name="plan" value="yearly" defaultChecked={plan === 'yearly'} />
+              <input type="radio" name="plan" value="quarterly" defaultChecked={plan === 'quarterly'} />
               <span className="co-plan-name">
                 <span>
-                  Yearly <span className="co-plan-badge">Save {PRICES.yearlySavePct}%</span>
+                  3 months <span className="co-plan-badge">Save {PRICES.quarterlySavePct}%</span>
                 </span>
-                <small>Billed {PRICES.yearly} once a year</small>
+                <small>Billed {PRICES.quarterly} every 3 months</small>
               </span>
               <span className="co-plan-price">
-                {PRICES.yearlyPerMonth}
+                {PRICES.quarterlyPerMonth}
                 <small>/ month</small>
               </span>
             </label>

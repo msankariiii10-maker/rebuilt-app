@@ -11,8 +11,8 @@ a real Stripe Checkout Session.
   (`app/globals.css`) instead of scattered inline styles.
 - **Legal pages** (`/legal/privacy`, `/legal/terms`, `/legal/medical`) —
   same content as before, now real routes with a shared nav.
-- **Real checkout** (`/checkout`) — two plans, $9.99/month or $89/year
-  (shown as $7.42/month), creates an actual Stripe Checkout Session via
+- **Real checkout** (`/checkout`) — two plans, $29/month or $70 every 3 months
+  (shown as $23.33/month), creates an actual Stripe Checkout Session via
   `/api/create-checkout-session`. Displayed prices live in `lib/plans.ts`.
 - **The program itself, wired to Supabase — not mock data:**
   - `/program` — cover page, tap to enter
@@ -61,13 +61,12 @@ videos are hosted somewhere like Mux/Cloudinary).
 
 ## Stripe checkout setup
 
-1. Stripe Dashboard → Product catalog → product "Rebuilt Program" with
-   two Prices:
-   - $9.99, Recurring, Monthly, **lookup key** `rebuilt_monthly`
-   - $89, Recurring, Yearly, **lookup key** `rebuilt_yearly`
-   (override with `NEXT_PUBLIC_STRIPE_PRICE_LOOKUP_KEY` /
-   `STRIPE_YEARLY_PRICE_LOOKUP_KEY`). If you change a price, update
-   `lib/plans.ts` too — that is what the site displays.
+1. Prices live in `lib/plans.ts` (amount, billing interval, Stripe lookup
+   key). No dashboard setup is needed: the first checkout for a plan creates
+   its Price on the "Rebuilt Program" product in whichever Stripe account the
+   secret key belongs to (sandbox or live). To change a price, change the
+   amount and give it a new lookup key; existing subscribers keep their old
+   Price.
 2. Add `STRIPE_SECRET_KEY` to `.env.local` (test key while developing).
 3. Test with card `4242 4242 4242 4242`, any future expiry/CVC.
 4. "Manage billing" (`/api/billing-portal`) sets up Stripe's customer
@@ -75,7 +74,7 @@ videos are hosted somewhere like Mux/Cloudinary).
    **renewal reminder emails** under Settings → Billing → Subscriptions and
    emails (Stripe only sends them in live mode).
 5. Go live: swap in your live secret key once your Stripe account is
-   verified, and make sure the live Prices have the same lookup keys.
+   verified. The Prices are created there on the first checkout.
 
 ### What checkout does NOT do yet
 

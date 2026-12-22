@@ -36,7 +36,7 @@ export default function TermsPage() {
     <p>To the fullest extent permitted by law, Rebuilt and its creator are not liable for injuries, damages, or losses arising from use of the program. You use the program voluntarily and at your own risk. [TODO: this section especially needs a lawyer's review — enforceability of liability limitations varies by jurisdiction.]</p>
 
     <h2>8. Governing law</h2>
-    <p>[TODO: specify jurisdiction — likely Lebanon, but confirm with a lawyer, especially if you have international clients.]</p>
+    <p>These Terms are governed by the laws of the United States.</p>
 
     <h2>9. Changes to these terms</h2>
     <p>We may update these Terms as the program evolves. Continued use after changes means you accept the updated Terms.</p>

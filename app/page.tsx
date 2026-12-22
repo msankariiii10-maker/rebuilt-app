@@ -1,5 +1,5 @@
-// The marketing homepage — dark "clinic" look to match the program pages, with a
-// faded photo of Moe fixed behind it (see components/HomeScene.tsx).
+// The marketing homepage — dark "clinic" look to match the program pages, on a
+// plain dark background (section fade-ins in components/HomeScene.tsx).
 
 import './home.css';
 import HomeScene from '@/components/HomeScene';

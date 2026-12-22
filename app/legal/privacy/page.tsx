@@ -42,7 +42,7 @@ export default function PrivacyPage() {
     <p>We may update this policy as the program grows. Material changes will be communicated by email or in-app notice.</p>
 
     <h2>8. Contact</h2>
-    <p>Questions about this policy or your data: [YOUR REAL CONTACT EMAIL]</p>
+    <p>Questions about this policy or your data: <a href="mailto:mskrebuilt@gmail.com">mskrebuilt@gmail.com</a></p>
   </div>
 </div>` }} />
     </main>

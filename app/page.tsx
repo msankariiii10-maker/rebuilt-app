@@ -150,9 +150,9 @@ export default async function HomePage() {
       <footer className="hm-footer">
         <div className="hm-wrap">
           <div className="row">
-            <div className="logo">
-              Rebu<span className="vert" />lt
-            </div>
+            <a href="/" className="logo logo-img" aria-label="MSK Rebuilt home">
+              <img src="/brand/msk-rebuilt.png" alt="MSK Rebuilt" width="417" height="136" />
+            </a>
             <div className="links">
               <a href="/legal/privacy">Privacy Policy</a>
               <a href="/legal/terms">Terms</a>

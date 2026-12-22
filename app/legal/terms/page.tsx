@@ -42,7 +42,7 @@ export default function TermsPage() {
     <p>We may update these Terms as the program evolves. Continued use after changes means you accept the updated Terms.</p>
 
     <h2>10. Contact</h2>
-    <p>Questions about these Terms: [YOUR REAL CONTACT EMAIL]</p>
+    <p>Questions about these Terms: <a href="mailto:mskrebuilt@gmail.com">mskrebuilt@gmail.com</a></p>
   </div>
 </div>` }} />
     </main>

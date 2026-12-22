@@ -44,7 +44,7 @@ export default function MedicalPage() {
     <p>By creating an account and starting the program, you confirm you have read and understood this disclaimer and waiver, and that you are participating voluntarily and at your own risk.</p>
 
     <h2>9. Contact</h2>
-    <p>Questions about this disclaimer: [YOUR REAL CONTACT EMAIL]</p>
+    <p>Questions about this disclaimer: <a href="mailto:mskrebuilt@gmail.com">mskrebuilt@gmail.com</a></p>
   </div>
 </div>` }} />
     </main>

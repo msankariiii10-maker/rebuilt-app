@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Rebuilt Program',
+  title: 'MSK Rebuilt Program',
 };
 
 export default function ProgramCoverPage() {

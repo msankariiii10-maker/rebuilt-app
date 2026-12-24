@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabaseServerClient';
 import WeekDays from '@/components/WeekDays';
 
 export const metadata = {
-  title: 'This Week — Rebuilt',
+  title: 'This Week — MSK Rebuilt',
 };
 
 export default async function WeekPage() {

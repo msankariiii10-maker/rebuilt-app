@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Medical Disclaimer & Waiver — Rebuilt',
+  title: 'Medical Disclaimer & Waiver — MSK Rebuilt',
 };
 
 export default function MedicalPage() {

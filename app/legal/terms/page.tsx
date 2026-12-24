@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Terms of Service — Rebuilt',
+  title: 'Terms of Service — MSK Rebuilt',
 };
 
 export default function TermsPage() {

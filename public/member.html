@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rebuilt</title>
+<title>MSK Rebuilt</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0B0A;--ink:#F2F2EE;--ink2:#A9A8A1;--ink3:#6E6D67;--red:#E0503F;--red2:#C0392B;--line:rgba(255,255,255,.1);--glass:rgba(22,22,20,.66);--ease:cubic-bezier(.22,.9,.24,1);--serif:Fraunces,Georgia,serif;--sans:Inter,Helvetica,sans-serif}
@@ -14,7 +14,7 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:n
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(11,11,10,.8) 100%)}
 .top{position:fixed;top:0;left:0;right:0;z-index:20;height:72px;background:linear-gradient(rgba(11,11,10,.98) 62%,rgba(11,11,10,0));display:flex;align-items:center;justify-content:space-between;padding:0 28px;pointer-events:none}
 .top>*{pointer-events:auto}
-.logo{font-family:var(--serif);font-size:21px}.logo i{display:inline-block;width:5px;height:10px;background:var(--red);border-radius:2px;margin:0 2px}
+.logo{font-family:var(--serif);font-size:21px}.logo i{display:inline-block;width:5px;height:10px;background:var(--red);border-radius:2px;margin:0 2px}.logo-img{display:flex;align-items:center}.logo-img img{height:38px;width:auto;display:block}@media (max-width:640px){.logo-img img{height:30px}}
 .steps{display:flex;gap:6px;position:absolute;left:50%;transform:translateX(-50%)}.steps b{width:26px;height:3px;border-radius:2px;background:var(--line);transition:background .5s}.steps b.on{background:var(--red)}
 .screen{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:5;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 24px 40px;opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);overflow-y:auto}
 .screen.on{opacity:1;pointer-events:auto;transform:none}
@@ -90,7 +90,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .vp.big{aspect-ratio:16/10;width:min(560px,92vw);border-radius:22px}.vp.big svg.fig{height:84%}
 /* focus */
 #s-focus{background:rgba(11,11,10,.94);justify-content:space-between;padding:84px 24px 26px}
-.fbar{width:min(560px,100%)}.fbar .r{display:flex;justify-content:space-between;font:600 11px var(--sans);letter-spacing:1.8px;color:var(--ink3);text-transform:uppercase}
+.fbar{width:min(560px,100%)}.fbar .r{display:flex;justify-content:space-between;font:600 11px var(--sans);letter-spacing:1.8px;color:var(--ink3);text-transform:uppercase}@media (max-width:640px){.fbar .r{padding-right:52px;gap:10px}}
 .fbar .t{height:3px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}.fbar .t i{display:block;height:100%;background:var(--red);transition:width .6s var(--ease)}
 .fmid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;flex:1;justify-content:center;width:100%}
 .fmid h2{font-size:clamp(26px,4.4vw,42px);text-transform:uppercase;font-family:var(--sans);font-weight:700;letter-spacing:.5px;margin-top:14px}
@@ -273,13 +273,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </head>
 <body>
 <canvas id="cv"></canvas><div class="vig"></div>
-<div class="top"><div class="logo">Rebu<i></i>lt</div><div class="steps" id="steps"><b></b><b></b><b></b><b></b><b></b></div><span></span></div>
+<div class="top"><a href="/" class="logo logo-img" aria-label="MSK Rebuilt home"><img src="/brand/msk-rebuilt.png" alt="MSK Rebuilt" width="417" height="136"></a><div class="steps" id="steps"><b></b><b></b><b></b><b></b><b></b></div><span></span></div>
 <div class="chip" id="chip"><img id="chipimg" alt=""><span id="chiptxt"></span></div>
 <button class="close" id="close" aria-label="Close">✕</button>
 <button class="back" id="back"></button>
 
 <section class="screen c on" id="s-enter">
-  <div class="eyebrow">Payment confirmed</div><h1>Welcome to <em>Rebuilt.</em></h1>
+  <div class="eyebrow">Payment confirmed</div><h1>Welcome to <em>MSK Rebuilt.</em></h1>
   <p class="sub">Let’s build your program around you. It takes about a minute.</p>
   <div style="margin-top:34px"><button class="btn" data-go="profile">Enter →</button></div>
 </section>
@@ -293,11 +293,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </section>
 
 <section class="screen c" id="s-photo">
-  <div class="eyebrow">Step 2 · Personalise</div><h1>Let’s personalise your <em>Rebuilt</em> experience.</h1>
+  <div class="eyebrow">Step 2 · Personalise</div><h1>Let’s personalise your <em>MSK Rebuilt</em> experience.</h1>
   <label class="drop" id="drop"><input type="file" id="file" accept="image/*" hidden><img id="prev" alt="">
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="1.4" stroke-linecap="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
     <div class="t">Upload your photo</div><div class="s">A clear, front-facing photo of your face works best.</div><div class="scan"></div></label>
-  <div class="priv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6D67" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your photo is only used to personalise how your body looks inside Rebuilt. It’s private to your account and never shared.</span></div>
+  <div class="priv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6D67" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your photo is only used to personalise how your body looks inside MSK Rebuilt. It’s private to your account and never shared.</span></div>
   <div class="build" id="build"></div><button class="skip" id="skip">Skip for now</button>
 </section>
 
@@ -309,7 +309,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <div id="pbg"><div id="pzw"><img id="pbgi" alt=""><div class="pzg"></div></div></div><div id="dbg"><img id="dbgi" alt=""></div>
 
 <section class="screen c" id="s-program">
-  <div class="eyebrow">Low back — Rebuilt program</div><h2>Your rehabilitation <em>plan.</em></h2><div class="days" id="days"></div><div style="height:96px;flex:none"></div>
+  <div class="eyebrow">Low back — MSK Rebuilt program</div><h2>Your rehabilitation <em>plan.</em></h2><div class="days" id="days"></div><div style="height:96px;flex:none"></div>
 </section>
 
 <section class="screen" id="s-day" style="justify-content:flex-start">
@@ -319,8 +319,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <section class="screen" id="s-focus">
   <div class="fbar"><div class="r"><span id="fNum"></span><span id="fDay"></span></div><div class="t"><i id="fBar"></i></div></div>
   <div class="fmid"><div id="fvid"></div><h2 id="fName"></h2><div class="sr" id="fSR"></div>
-    <p class="cue"><small>Technique cue</small><span id="fCue"></span></p>
-    <div class="timer"><div><span class="tl" id="tLab">Rest</span><span class="tm2" id="tm">00:45</span></div><button id="tBtn">Start timer</button></div></div>
+    <p class="cue"><small>Coach’s note</small><span id="fCue"></span></p>
+    <div class="timer"><div><span class="tl" id="tLab">Timer</span><span class="tm2" id="tm">00:45</span></div><button id="tBtn">Start timer</button></div></div>
   <div class="fctl"><button class="nav2" id="fPrev" aria-label="Previous exercise">←</button><button class="btn" id="fDone">Mark as completed ✓</button><button class="nav2" id="fNext" aria-label="Next exercise">→</button></div>
 </section>
 
@@ -383,7 +383,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <div class="bs">Tap how it feels, then tell us in your own words. It goes into your pain log.</div>
       <div class="bf" id="bf"></div>
       <textarea id="bnote" rows="3" maxlength="400" placeholder="What did you feel today? Stiff when you woke up, better after walking, sore after sitting..."></textarea>
-      <label class="bshare"><input type="checkbox" id="bshare"> I’m happy for Rebuilt to share this note anonymously (no name, no details).</label>
+      <label class="bshare"><input type="checkbox" id="bshare"> I’m happy for MSK Rebuilt to share this note anonymously (no name, no details).</label>
       <div class="bfoot"><span id="bcount">0 / 400</span><button class="btn sm" id="bsave">Save note</button></div>
       <div class="bins" id="bins"></div>
     </div>
@@ -460,12 +460,15 @@ const S={habits:{steps:0,water:0,sleep:null,stretch:false,counted:false},hstreak
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const todayKey=()=>dk(new Date());var LIVE=false,HIST={},lastSent='';
 
 /* ---- data ---- */
+/* MSK Rebuilt program (Moe, 2026-12-24): ANCHOR (lower body) Mon/Wed/Fri, UNWIND (upper body) Tue/Thu.
+   Keep five entries in Mon-Fri order: saved check-ins store the day as its position (workout = index+1).
+   ex = [name, sets/reps/time as Moe wrote it, timer seconds (0 = no timer), opening line, demo motion]. min:null = no session length shown. */
 const DAYS=[
- {n:'MONDAY',k:'Mobility + Pain Relief',min:18,ex:[['90/90 Hip Rotation','3 sets × 10 reps',45,'Keep your torso tall and move slowly through the hips.','sway'],['Cat-Cow','2 sets × 12 reps',30,'Move one vertebra at a time. Breathe out as you round.','flex'],['Glute Bridge','3 sets × 12 reps',45,'Press through your heels. Don’t arch your lower back.','bridge'],['Child’s Pose Reach','3 sets × 30 sec hold',30,'Sink your hips back and let the lower back lengthen.','flex'],['Bird Dog','3 sets × 8 / side',45,'Reach long, not high. Keep your hips level.','sway']]},
- {n:'TUESDAY',k:'Core Control + Stability',min:22,ex:[['Dead Bug','3 sets × 8 / side',45,'Keep your low back gently pressed to the floor.','sway'],['McGill Curl-Up','3 sets × 6 · 8s hold',45,'Lift only your head and shoulders. Brace gently.','flex'],['Front Plank','3 sets × 25 sec',45,'Ribs down, glutes on. Stop before the lower back sags.','bridge'],['Side Plank','3 sets × 20 sec / side',45,'Stack your hips and push the floor away.','bridge'],['Bird Dog','3 sets × 10 / side',45,'Pause for two seconds at full reach.','sway'],['Glute Bridge March','3 sets × 10 / side',45,'Keep your hips level as each foot lifts.','bridge']]},
- {n:'WEDNESDAY',k:'Mobility + Strength',min:20,ex:[['Half-Kneeling Hip Flexor','3 sets × 30 sec / side',30,'Tuck your tailbone slightly and lean forward gently.','flex'],['Hip Hinge','3 sets × 10 reps',45,'Push your hips back with a long spine and soft knees.','sway'],['Box Squat','3 sets × 10 reps',60,'Sit back to the box and stand through the whole foot.','bridge'],['Clamshell','3 sets × 15 / side',30,'Keep your feet together and pelvis still.','sway'],['Cat-Cow','2 sets × 12 reps',30,'Slow and smooth. Pain-free range only.','flex']]},
- {n:'THURSDAY',k:'Strength + Return to Movement',min:25,ex:[['Reverse Lunge','3 sets × 8 / side',60,'Step back softly with your torso tall.','bridge'],['Romanian Deadlift','3 sets × 10 reps',60,'Hinge from the hips with a flat back.','sway'],['Step-Up','3 sets × 10 / side',45,'Drive through the heel. Control the way down.','bridge'],['Single-Leg Bridge','3 sets × 8 / side',45,'Keep your hips level. Lift with the glutes.','bridge'],['Side Plank','3 sets × 25 sec / side',45,'Long line from head to heels.','bridge'],['Easy Walk','5 min',0,'Relaxed pace, tall posture.','sway']]},
- {n:'FRIDAY',k:'Full Back Rebuild',min:24,ex:[['Cat-Cow','2 sets × 12 reps',30,'Move one vertebra at a time. Breathe out as you round.','flex'],['Bird Dog','3 sets × 8 / side',45,'Reach long and keep your hips level. Do not rotate.','sway'],['Glute Bridge','3 sets × 12 reps',45,'Drive through your heels and squeeze your glutes at the top.','flex'],['Side Plank','3 sets × 20 sec / side',45,'Stack your feet and keep a straight line from head to heels.','sway'],['Child\'s Pose Stretch','2 sets × 30 sec',30,'Sink your hips back and breathe slowly into your lower back.','flex']]}
+ {n:'MONDAY',p:'ANCHOR',k:'Anchor + Lower body',min:null,ex:[['Backward Walking','10 minutes',600,'You\'ve walked forward your whole life, so let\'s give your knees and hips something new.','sway'],['Hip Circuit','10',0,'If your hips feel locked up after a day of sitting, start here.','sway'],['Outer Hip Circuit','× 2',0,'The muscles on the side of your hips help keep you steady with every step you take.','sway'],['Pigeon Hold','45 sec',45,'This is for that deep, tight spot in your glute that you can never quite reach.','flex'],['Adductor Machine','',0,'Your inner thighs are easy to forget, but they help hold your hips steady.','bridge'],['Frog Pose','',0,'Now that your inner thighs have worked, it\'s time to open them up.','flex']]},
+ {n:'TUESDAY',p:'UNWIND',k:'Unwind + Upper body',min:null,ex:[['Backward Walking','10 minutes',600,'Same start as your Anchor days: slow steps back to wake up your legs.','sway'],['Plantar Fascia','1 min × 2',60,'Your feet carry you all day, so give them two minutes back.','sway'],['Calf Raise','25 × 2',0,'Every step you take pushes off from your calves.','bridge'],['Elephant Walk','20 × 2',0,'If touching your toes feels impossible, this is where you start.','flex'],['Hamstring Curl','12 × 2',0,'Now that your hamstrings are loose, let\'s make them strong.','bridge'],['Sissy Squat','20 × 2',0,'Don\'t let the name fool you, because your quads will feel every rep.','bridge'],['Lat Pullover','12 × 3',0,'Your lats run from your arms all the way down to your lower back.','flex'],['Lat Stretch','',0,'Reach long and let your whole side open up.','sway'],['Y Raise','10 × 3',0,'If you spend your day hunched over a screen, your upper back needs this one.','flex'],['Rotator Cuff','10 × 3',0,'These small muscles keep your shoulder steady every time you reach, lift or throw.','sway'],['Cat Cow','',0,'Before we load your spine, let\'s get it moving.','flex'],['Jefferson Curl','10 × 2',0,'Go light and slow, one vertebra at a time.','flex'],['Side Bend Extension','2 min',120,'You bend forward all day, but when did you last bend to the side?','sway'],['Back Extension','2 min',120,'A strong lower back makes everyday lifting feel easier.','flex'],['Cervical Extension','1 min × 2',60,'Your neck holds your head up all day, so let\'s train it for the job.','sway']]},
+ {n:'WEDNESDAY',p:'ANCHOR',k:'Anchor + Lower body',min:null,ex:[['Backward Walking','10 minutes',600,'You\'ve walked forward your whole life, so let\'s give your knees and hips something new.','sway'],['Hip Circuit','10',0,'If your hips feel locked up after a day of sitting, start here.','sway'],['Outer Hip Circuit','× 2',0,'The muscles on the side of your hips help keep you steady with every step you take.','sway'],['Pigeon Hold','45 sec',45,'This is for that deep, tight spot in your glute that you can never quite reach.','flex'],['Adductor Machine','',0,'Your inner thighs are easy to forget, but they help hold your hips steady.','bridge'],['Frog Pose','',0,'Now that your inner thighs have worked, it\'s time to open them up.','flex']]},
+ {n:'THURSDAY',p:'UNWIND',k:'Unwind + Upper body',min:null,ex:[['Backward Walking','10 minutes',600,'Same start as your Anchor days: slow steps back to wake up your legs.','sway'],['Plantar Fascia','1 min × 2',60,'Your feet carry you all day, so give them two minutes back.','sway'],['Calf Raise','25 × 2',0,'Every step you take pushes off from your calves.','bridge'],['Elephant Walk','20 × 2',0,'If touching your toes feels impossible, this is where you start.','flex'],['Hamstring Curl','12 × 2',0,'Now that your hamstrings are loose, let\'s make them strong.','bridge'],['Sissy Squat','20 × 2',0,'Don\'t let the name fool you, because your quads will feel every rep.','bridge'],['Lat Pullover','12 × 3',0,'Your lats run from your arms all the way down to your lower back.','flex'],['Lat Stretch','',0,'Reach long and let your whole side open up.','sway'],['Y Raise','10 × 3',0,'If you spend your day hunched over a screen, your upper back needs this one.','flex'],['Rotator Cuff','10 × 3',0,'These small muscles keep your shoulder steady every time you reach, lift or throw.','sway'],['Cat Cow','',0,'Before we load your spine, let\'s get it moving.','flex'],['Jefferson Curl','10 × 2',0,'Go light and slow, one vertebra at a time.','flex'],['Side Bend Extension','2 min',120,'You bend forward all day, but when did you last bend to the side?','sway'],['Back Extension','2 min',120,'A strong lower back makes everyday lifting feel easier.','flex'],['Cervical Extension','1 min × 2',60,'Your neck holds your head up all day, so let\'s train it for the job.','sway']]},
+ {n:'FRIDAY',p:'ANCHOR',k:'Anchor + Lower body',min:null,ex:[['Backward Walking','10 minutes',600,'You\'ve walked forward your whole life, so let\'s give your knees and hips something new.','sway'],['Hip Circuit','10',0,'If your hips feel locked up after a day of sitting, start here.','sway'],['Outer Hip Circuit','× 2',0,'The muscles on the side of your hips help keep you steady with every step you take.','sway'],['Pigeon Hold','45 sec',45,'This is for that deep, tight spot in your glute that you can never quite reach.','flex'],['Adductor Machine','',0,'Your inner thighs are easy to forget, but they help hold your hips steady.','bridge'],['Frog Pose','',0,'Now that your inner thighs have worked, it\'s time to open them up.','flex']]}
 ];
 const MOT={flex:['M30 8 C 46 24, 46 44, 30 60 C 20 74, 22 92, 34 108','M30 8 C 16 24, 16 44, 30 60 C 44 74, 42 92, 30 108'],bridge:['M6 98 C 22 98, 40 98, 54 98','M6 98 C 22 90, 38 64, 54 56'],sway:['M30 8 C 36 28, 36 50, 30 62 C 24 76, 28 94, 30 108','M30 8 C 24 28, 24 50, 30 62 C 36 76, 32 94, 30 108']};
 /* Video box. Real videos: set ex.src = 'videos/hip-rotation.mp4' and a real <video> is used instead. */
@@ -518,14 +521,14 @@ $('#drop').addEventListener('drop',e=>readF(e.dataTransfer.files[0]));
 function dayDone(i){return Object.keys(S.done[i]||{}).length}
 function renderDays(){
   $('#days').innerHTML=DAYS.map((d,i)=>{const c=dayDone(i),all=c===d.ex.length;
-    return `<button class="day glass ${all?'done':''}" data-i="${i}"><div class="k"><span>${d.n}</span><span>DAY 0${i+1}</span></div><div class="nm">${d.n[0]+d.n.slice(1).toLowerCase()}</div><div class="fc">${d.k}</div><div class="mt"><span>${d.ex.length} exercises</span><span>${d.min} min</span><span class="st">${all?'Completed':c?c+' of '+d.ex.length+' done':'Not started'}</span></div></button>`}).join('')+`<div class="day glass rest"><div class="k"><span>SATURDAY</span><span>REST</span></div><div class="nm">Saturday</div><div class="fc">Rest day · recovery</div><div class="mt"><span>Let your body rebuild. Short walk, light stretching if you like.</span></div></div>`;
+    return `<button class="day glass ${all?'done':''}" data-i="${i}"><div class="k"><span>${d.n}</span><span>${d.p}</span></div><div class="nm">${d.n[0]+d.n.slice(1).toLowerCase()}</div><div class="fc">${d.k}</div><div class="mt"><span>${d.ex.length} exercises</span>${d.min?`<span>${d.min} min</span>`:''}<span class="st">${all?'Completed':c?c+' of '+d.ex.length+' done':'Not started'}</span></div></button>`}).join('')+`<div class="day glass rest"><div class="k"><span>SATURDAY</span><span>REST</span></div><div class="nm">Saturday</div><div class="fc">Rest day · recovery</div><div class="mt"><span>Let your body rebuild. Short walk, light stretching if you like.</span></div></div>`;
   $$('.day[data-i]').forEach(b=>b.onclick=()=>openDay(+b.dataset.i));
 }
 function openDay(i){
   S.day=i;const d=DAYS[i],dn=S.done[i]||{};
-  $('#dEye').textContent=d.n+' — DAY 0'+(i+1);$('#dTitle').innerHTML=d.k.replace('+','<em>+</em>');
-  $('#dProg').textContent=Object.keys(dn).length+' of '+d.ex.length+' complete · '+d.min+' min';
-  $('#exlist').innerHTML=d.ex.map((e,j)=>`<div class="ex glass ${dn[j]?'done':''}">${vbox(e)}<div><h3>${e[0]}</h3><div class="m"><span><b>${e[1]}</b></span><span>Rest ${e[2]?e[2]+'s':'—'}</span></div><p>${e[3]}</p><button class="go" data-j="${j}">${dn[j]?'Completed ✓':'Start exercise →'}</button></div></div>`).join('');
+  $('#dEye').textContent=d.n+' — '+d.p;$('#dTitle').innerHTML=d.k.replace('+','<em>+</em>');
+  $('#dProg').textContent=Object.keys(dn).length+' of '+d.ex.length+' complete'+(d.min?' · '+d.min+' min':'');
+  $('#exlist').innerHTML=d.ex.map((e,j)=>`<div class="ex glass ${dn[j]?'done':''}">${vbox(e)}<div><h3>${e[0]}</h3><div class="m">${e[1]?`<span><b>${e[1]}</b></span>`:''}${e[2]?`<span>Timer ${fmt(e[2])}</span>`:''}</div><p>${e[3]}</p><button class="go" data-j="${j}">${dn[j]?'Completed ✓':'Start exercise →'}</button></div></div>`).join('');
   $$('.go').forEach(b=>b.onclick=()=>{S.ex=+b.dataset.j;renderFocus();go('focus')});
   revealEx();
   go('day');
@@ -543,8 +546,8 @@ function revealEx(){
 let tInt=null,tLeft=0,tRun=false;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function renderFocus(){
   const d=DAYS[S.day],e=d.ex[S.ex],n=d.ex.length;
-  $('#fNum').textContent='Exercise '+(S.ex+1)+' of '+n;$('#fDay').textContent=d.n+' — DAY 0'+(S.day+1);$('#fBar').style.width=((S.ex+1)/n*100)+'%';
-  $('#fvid').innerHTML=vbox(e,true);$('#fName').textContent=e[0];$('#fSR').textContent=e[1];$('#fCue').textContent='“'+e[3]+'”';
+  $('#fNum').textContent='Exercise '+(S.ex+1)+' of '+n;$('#fDay').textContent=d.n+' — '+d.p;$('#fBar').style.width=((S.ex+1)/n*100)+'%';
+  $('#fvid').innerHTML=vbox(e,true);$('#fName').textContent=e[0];$('#fSR').textContent=e[1];$('#fSR').style.display=e[1]?'':'none';$('#fCue').textContent='“'+e[3]+'”';
   clearInterval(tInt);tRun=false;tLeft=e[2];$('#tm').textContent=fmt(tLeft);$('#tBtn').textContent='Start timer';$('.timer').style.display=e[2]?'flex':'none';$('#fPrev').disabled=S.ex===0;
 }
 $('#tBtn').onclick=()=>{if(tRun){clearInterval(tInt);tRun=false;$('#tBtn').textContent='Resume';return}tRun=true;$('#tBtn').textContent='Pause';tInt=setInterval(()=>{tLeft=Math.max(0,tLeft-1);$('#tm').textContent=fmt(tLeft);if(!tLeft){clearInterval(tInt);tRun=false;$('#tBtn').textContent='Restart'}},1000)};
@@ -554,7 +557,7 @@ $('#fDone').onclick=()=>{(S.done[S.day]=S.done[S.day]||{})[S.ex]=true;if(S.ex<DA
 $('#close').onclick=()=>{clearInterval(tInt);openDay(S.day)};
 function finish(){clearInterval(tInt);if(dayDone(S.day)===DAYS[S.day].ex.length){prepDone();go('done')}else openDay(S.day)}
 function scale(el,cb){el.innerHTML=Array.from({length:11},(_,i)=>`<button data-v="${i}">${i}</button>`).join('');$$('#'+el.id+' button').forEach(b=>b.onclick=()=>{$$('#'+el.id+' button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(+b.dataset.v)})}
-function prepDone(){const d=DAYS[S.day];$('#stEx').textContent=d.ex.length+' / '+d.ex.length;$('#stTime').textContent=d.min+' min';$('#stBefore').textContent=S.painBefore==null?'–':S.painBefore+' / 10';
+function prepDone(){const d=DAYS[S.day];$('#stEx').textContent=d.ex.length+' / '+d.ex.length;$('#stTime').textContent=d.min?d.min+' min':'';$('#stTime').parentNode.style.display=d.min?'':'none';$('#stBefore').textContent=S.painBefore==null?'–':S.painBefore+' / 10';
   $('#ph1').classList.add('on');$('#ph2').classList.remove('on');S.afterSel=null;$('#afterGo').disabled=true;scale($('#afterScale'),v=>{S.afterSel=v;$('#afterGo').disabled=false})}
 $('#afterGo').onclick=()=>{
   if(S.afterSel!=null)upsertPain(S.afterSel,'Lower back','After session');
@@ -581,8 +584,8 @@ $('#painBack').onclick=()=>go('dash');
 function renderDash(){
   const nx=S.doneToday?(S.day+1)%DAYS.length:S.day,d=DAYS[nx];
   
-  $('#dSess').textContent=S.doneToday?'Today’s session complete ✓':'Low Back — Day 0'+(nx+1);
-  $('#dSessM').textContent=S.doneToday?'Next up: Day 0'+(nx+1)+' · '+d.k:d.ex.length+' exercises · '+d.min+' min';
+  $('#dSess').textContent=S.doneToday?'Today’s session complete ✓':d.n[0]+d.n.slice(1).toLowerCase()+' — '+d.p[0]+d.p.slice(1).toLowerCase();
+  $('#dSessM').textContent=S.doneToday?'Next up: '+d.n[0]+d.n.slice(1).toLowerCase()+' · '+d.k:d.ex.length+' exercises'+(d.min?' · '+d.min+' min':'');
   $('#dTag').textContent=S.doneToday?'Done':'Ready';$('#dCont').textContent=S.doneToday?'Review program':'Continue program';$('#dCont').onclick=()=>S.doneToday?(renderDays(),go('program')):openDay(nx);
   const t=S.pain.find(p=>p.date===todayKey());$('#dPain').innerHTML=(t?t.score:'–')+'<small> / 10</small>';
   $('#dStreak').textContent=S.streak;$('#dStreakT').textContent=S.streak+' days of showing up.';$('#sCur').textContent=S.streak;$('#sLong').textContent=S.longest;$('#sSes').textContent=S.sessions;

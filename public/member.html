@@ -69,7 +69,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .st{display:inline-flex;align-items:center;gap:6px}.st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink3)}.day.done .st::before{background:#5BBF8A}.day.done .st{color:#5BBF8A}
 .back{position:fixed;top:76px;left:20px;padding:7px 14px;border-radius:50px;background:rgba(18,18,16,.8);border:1px solid var(--line);font:500 13px var(--sans);color:var(--ink2);display:none;gap:8px;align-items:center;z-index:25}.back.on{display:flex}.back:hover{color:var(--ink)}
 .exwrap{width:min(680px,100%);margin-top:26px;display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
-.ex{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px;align-items:center}
+.ex{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:16px;align-items:center}
 .ex h3{font:400 22px var(--serif);letter-spacing:-.3px}.ex .m{display:flex;gap:14px;color:var(--ink2);font-size:13px;margin:6px 0 8px;flex-wrap:wrap}.ex .m b{color:var(--ink);font-weight:600}
 .ex p{color:var(--ink3);font-size:13px;line-height:1.5;margin-bottom:12px}.ex .go{font:700 11.5px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--red)}.ex.done{opacity:.55}
 /* exercise cards rise in as they scroll into view */
@@ -88,6 +88,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .vp.paused .tr i{animation-play-state:paused}@keyframes vprog{to{width:100%}}
 .vp .tm{font:500 10px var(--sans);color:var(--ink2)}
 .vp.big{aspect-ratio:16/10;width:min(560px,92vw);border-radius:22px}.vp.big svg.fig{height:84%}
+/* progression levels: swipe left for the next level */
+.lv{position:relative;min-width:0;width:100%}.lv.big{width:min(560px,92vw)}
+.lv-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}.lv.big .lv-track{border-radius:22px}
+.lv-track::-webkit-scrollbar{display:none}
+.lv-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.lv-slide .vp.big{width:100%}
+.lv .vp .tag{color:var(--ink);border-color:rgba(224,80,63,.55)}
+.lv-cap{margin-top:8px;font:500 12px var(--sans);letter-spacing:normal;word-spacing:normal;color:var(--ink2);text-align:left}.lv.big .lv-cap{text-align:center;font-size:13px}
+.lv-cap b{color:var(--ink);font-weight:600}.lv .ph{position:absolute;top:8px;right:8px;z-index:2;font:700 8.5px var(--sans);letter-spacing:1.2px;color:#E8B04A;border:1px dashed rgba(232,176,74,.6);padding:3px 7px;border-radius:50px;background:rgba(11,11,10,.75);pointer-events:none}.lv.big .ph{top:10px;right:12px}@media(min-width:641px){.lv:not(.big) .ph{display:none}}
+.lv-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.lv-dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);padding:0;transition:width .25s,background .25s}
+.lv-dots button.on{width:20px;border-radius:4px;background:var(--red)}
+.lv-ar{position:absolute;top:calc(50% - 30px);width:28px;height:28px;border-radius:50%;background:rgba(11,11,10,.75);border:1px solid var(--line);color:var(--ink);font-size:13px;display:grid;place-items:center;z-index:2;opacity:0;transition:opacity .2s}
+.lv:hover .lv-ar{opacity:1}.lv-ar.l{left:6px}.lv-ar.r{right:6px}.lv-ar[disabled]{display:none}
+.lv.big .lv-ar{top:calc(50% - 34px);width:38px;height:38px;font-size:16px}
+@media(hover:none){.lv-ar{display:none}}
 /* focus */
 #s-focus{background:rgba(11,11,10,.94);justify-content:space-between;padding:84px 24px 26px}
 .fbar{width:min(560px,100%)}.fbar .r{display:flex;justify-content:space-between;font:600 11px var(--sans);letter-spacing:1.8px;color:var(--ink3);text-transform:uppercase}@media (max-width:640px){.fbar .r{padding-right:52px;gap:10px}}
@@ -265,7 +281,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .pill{font:600 10px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:50px;padding:4px 10px}
 .screen.nb{padding-bottom:110px}#s-program{padding-top:128px}@media(min-width:900px){#s-program{padding-top:96px}}
 @media(max-width:640px){.bnav{width:calc(100vw - 24px)}.bnav button{flex:1;min-width:0}.demo{top:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px));right:12px}}
-@media(max-width:860px){.dgrid{margin:0 auto}.ex{grid-template-columns:120px 1fr}}
+@media(max-width:860px){.dgrid{margin:0 auto}.ex{grid-template-columns:160px 1fr}}
 @media(max-width:640px){.days{grid-template-columns:1fr}.top{padding:0 18px}.ex{grid-template-columns:1fr}.back{left:16px}.choice{width:42vw}.scale{gap:4px}.scale button{font-size:13px;border-radius:9px}#s-dash{padding-top:calc(42vh)}.chip{right:14px}}
 @media(max-height:760px){.fmid h2{font-size:26px}.cue{font-size:14px}.vp.big{width:min(420px,88vw)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -472,10 +488,52 @@ const DAYS=[
 ];
 const MOT={flex:['M30 8 C 46 24, 46 44, 30 60 C 20 74, 22 92, 34 108','M30 8 C 16 24, 16 44, 30 60 C 44 74, 42 92, 30 108'],bridge:['M6 98 C 22 98, 40 98, 54 98','M6 98 C 22 90, 38 64, 54 56'],sway:['M30 8 C 36 28, 36 50, 30 62 C 24 76, 28 94, 30 108','M30 8 C 24 28, 24 50, 30 62 C 36 76, 32 94, 30 108']};
 /* Video box. Real videos: set ex.src = 'videos/hip-rotation.mp4' and a real <video> is used instead. */
-function vbox(ex,big){
-  const k=ex[4],[a,b]=MOT[k],vb=k==='bridge'?'0 0 60 120':'0 0 60 120',src=ex[5];
+function vbox(ex,big,tag,src){
+  const k=ex[4],[a,b]=MOT[k],vb=k==='bridge'?'0 0 60 120':'0 0 60 120';src=src||ex[5];
   const inner=src?`<video src="${src}" playsinline loop muted autoplay></video>`:`<svg class="fig" viewBox="${vb}" fill="none" stroke-linecap="round"><path d="${a}" stroke="rgba(242,242,238,.85)" stroke-width="3"><animate attributeName="d" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="${a};${b};${a}"/></path><path d="${a}" stroke="#E0503F" stroke-width="6" stroke-dasharray="26 400" stroke-dashoffset="-62"><animate attributeName="d" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="${a};${b};${a}"/></path></svg>`;
-  return `<div class="vp ${big?'big':''}"><span class="tag">DEMO VIDEO</span>${inner}<div class="ctl"><span class="pp">❚❚</span><span class="tr"><i></i></span><span class="tm">0:09</span></div></div>`;
+  return `<div class="vp ${big?'big':''}"><span class="tag">${tag||'DEMO VIDEO'}</span>${inner}<div class="ctl"><span class="pp">❚❚</span><span class="tr"><i></i></span><span class="tm">0:09</span></div></div>`;
+}
+/* ---- progression levels (PREVIEW) ----
+   Each exercise can have levels. Level 1 is the easiest; swipe left for the next one.
+   Each level gets its own video spot: set src:'videos/calf-raise-level-2.mp4' once that video is filmed.
+   ph:true = placeholder level, shows a "PLACEHOLDER" badge. Calf Raise below is a made-up example, not a real progression. */
+const LEVELS={
+ 'Calf Raise':[
+  {name:'Placeholder level 1',ph:true,src:''},
+  {name:'Placeholder level 2',ph:true,src:''},
+  {name:'Placeholder level 3',ph:true,src:''},
+  {name:'Placeholder level 4',ph:true,src:''}
+ ]
+};
+/* the level a member last swiped to is remembered on this device only */
+const lvKey=n=>'rb_lv_'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const lvGet=n=>{try{return Math.min(+(localStorage.getItem(lvKey(n))||0),LEVELS[n].length-1)}catch(e){return 0}};
+const lvSet=(n,i)=>{try{localStorage.setItem(lvKey(n),i)}catch(e){}};
+function vmedia(ex,big){
+  const L=LEVELS[ex[0]];if(!L)return vbox(ex,big);
+  const n=L.length,i=lvGet(ex[0]);
+  return `<div class="lv ${big?'big':''}" data-ex="${ex[0]}" data-start="${i}"><div class="lv-track">${L.map((l,k)=>`<div class="lv-slide">${vbox(ex,big,'LEVEL '+(k+1)+' OF '+n,l.src)}</div>`).join('')}</div>`+
+   `<button class="lv-ar l" aria-label="Easier level">&lsaquo;</button><button class="lv-ar r" aria-label="Harder level">&rsaquo;</button>`+
+   `<span class="ph">PLACEHOLDER</span><div class="lv-cap"><span class="lv-name"></span></div>`+
+   `<div class="lv-dots">${L.map((l,k)=>`<button aria-label="Level ${k+1}" data-k="${k}"></button>`).join('')}</div></div>`;
+}
+function lvShow(w,k,save){
+  const L=LEVELS[w.dataset.ex],l=L[k];w.dataset.k=k;
+  w.querySelector('.lv-name').innerHTML=`<b>Level ${k+1}</b> · ${l.name}`;w.querySelector('.ph').style.display=l.ph?'':'none';
+  w.querySelectorAll('.lv-dots button').forEach((b,j)=>b.classList.toggle('on',j===k));
+  w.querySelector('.lv-ar.l').disabled=k===0;w.querySelector('.lv-ar.r').disabled=k===L.length-1;
+  if(save)lvSet(w.dataset.ex,k);
+}
+function lvInit(root){
+  root.querySelectorAll('.lv').forEach(w=>{
+    const t=w.querySelector('.lv-track'),start=+w.dataset.start;
+    const to=(k,sm)=>t.scrollTo({left:k*t.clientWidth,behavior:sm?'smooth':'auto'});
+    lvShow(w,start,false);requestAnimationFrame(()=>to(start,false));
+    let r=0;t.addEventListener('scroll',()=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==+w.dataset.k)lvShow(w,k,true)})});
+    w.querySelectorAll('.lv-dots button').forEach(b=>b.onclick=e=>{e.stopPropagation();to(+b.dataset.k,true)});
+    w.querySelector('.lv-ar.l').onclick=e=>{e.stopPropagation();to(+w.dataset.k-1,true)};
+    w.querySelector('.lv-ar.r').onclick=e=>{e.stopPropagation();to(+w.dataset.k+1,true)};
+  });
 }
 document.addEventListener('click',e=>{const v=e.target.closest('.vp');if(!v)return;const p=v.classList.toggle('paused');const svg=v.querySelector('svg.fig');if(svg){p?svg.pauseAnimations():svg.unpauseAnimations()}const vi=v.querySelector('video');if(vi){p?vi.pause():vi.play()}v.querySelector('.pp').textContent=p?'▶':'❚❚'});
 
@@ -528,8 +586,9 @@ function openDay(i){
   S.day=i;const d=DAYS[i],dn=S.done[i]||{};
   $('#dEye').textContent=d.n+' — DAY 0'+(i+1);$('#dTitle').innerHTML=d.k.replace('+','<em>+</em>');
   $('#dProg').textContent=Object.keys(dn).length+' of '+d.ex.length+' complete'+(d.min?' · '+d.min+' min':'');
-  $('#exlist').innerHTML=d.ex.map((e,j)=>`<div class="ex glass ${dn[j]?'done':''}">${vbox(e)}<div><h3>${e[0]}</h3><div class="m">${e[1]?`<span><b>${e[1]}</b></span>`:''}${e[2]?`<span>Timer ${fmt(e[2])}</span>`:''}</div><p>${e[3]}</p><button class="go" data-j="${j}">${dn[j]?'Completed ✓':'Start exercise →'}</button></div></div>`).join('');
+  $('#exlist').innerHTML=d.ex.map((e,j)=>`<div class="ex glass ${dn[j]?'done':''}">${vmedia(e)}<div><h3>${e[0]}</h3><div class="m">${e[1]?`<span><b>${e[1]}</b></span>`:''}${e[2]?`<span>Timer ${fmt(e[2])}</span>`:''}</div><p>${e[3]}</p><button class="go" data-j="${j}">${dn[j]?'Completed ✓':'Start exercise →'}</button></div></div>`).join('');
   $$('.go').forEach(b=>b.onclick=()=>{S.ex=+b.dataset.j;renderFocus();go('focus')});
+  lvInit($('#exlist'));
   revealEx();
   go('day');
 }
@@ -547,7 +606,7 @@ let tInt=null,tLeft=0,tRun=false;const fmt=s=>String(Math.floor(s/60)).padStart(
 function renderFocus(){
   const d=DAYS[S.day],e=d.ex[S.ex],n=d.ex.length;
   $('#fNum').textContent='Exercise '+(S.ex+1)+' of '+n;$('#fDay').textContent=d.n+' — '+d.p;$('#fBar').style.width=((S.ex+1)/n*100)+'%';
-  $('#fvid').innerHTML=vbox(e,true);$('#fName').textContent=e[0];$('#fSR').textContent=e[1];$('#fSR').style.display=e[1]?'':'none';$('#fCue').textContent='“'+e[3]+'”';
+  $('#fvid').innerHTML=vmedia(e,true);lvInit($('#fvid'));$('#fName').textContent=e[0];$('#fSR').textContent=e[1];$('#fSR').style.display=e[1]?'':'none';$('#fCue').textContent='“'+e[3]+'”';
   clearInterval(tInt);tRun=false;tLeft=e[2];$('#tm').textContent=fmt(tLeft);$('#tBtn').textContent='Start timer';$('.timer').style.display=e[2]?'flex':'none';$('#fPrev').disabled=S.ex===0;
 }
 $('#tBtn').onclick=()=>{if(tRun){clearInterval(tInt);tRun=false;$('#tBtn').textContent='Resume';return}tRun=true;$('#tBtn').textContent='Pause';tInt=setInterval(()=>{tLeft=Math.max(0,tLeft-1);$('#tm').textContent=fmt(tLeft);if(!tLeft){clearInterval(tInt);tRun=false;$('#tBtn').textContent='Restart'}},1000)};

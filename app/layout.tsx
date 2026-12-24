@@ -2,7 +2,7 @@ import './globals.css';
 import Nav from '@/components/Nav';
 
 export const metadata = {
-  title: 'Rebuilt — Not fixed. Rebuilt.',
+  title: 'MSK Rebuilt',
   description:
     'A progressive strength recovery program built from real recovery experience. Not fixed. Rebuilt.',
 };

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Privacy Policy — Rebuilt',
+  title: 'Privacy Policy — MSK Rebuilt',
 };
 
 export default function PrivacyPage() {

@@ -1,7 +1,7 @@
 import { PRICES, parsePlan } from '@/lib/plans';
 
 export const metadata = {
-  title: 'Join Rebuilt',
+  title: 'Join MSK Rebuilt',
 };
 
 export default function CheckoutPage({ searchParams }: { searchParams: { plan?: string } }) {

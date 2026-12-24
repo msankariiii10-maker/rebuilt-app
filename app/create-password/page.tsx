@@ -5,7 +5,7 @@ import { stripe } from '@/lib/stripe';
 import { createAdminClient } from '@/lib/supabaseAdmin';
 import { paidSessionInfo } from '@/lib/accounts';
 
-export const metadata = { title: 'Create your password — Rebuilt' };
+export const metadata = { title: 'Create your password — MSK Rebuilt' };
 export const dynamic = 'force-dynamic';
 
 // Stripe sends the customer here right after they pay:
